@@ -3,7 +3,7 @@
 <img align="left" alt="MITRE ATT&CK Logo" width="120px" src="https://attack.mitre.org/theme/images/mitre_attack_logo.png"/>
 <br/>
 
-- [Technique T1566](https://attack.mitre.org/techniques/T1566)
+- [T1566 - Phishing](https://attack.mitre.org/techniques/T1566)
 
 ### Instructions
 
@@ -20,4 +20,4 @@
 
 <p>This is a KQL script to automate investigation by full email address. This can be pitched as a workbook as well. Keep in mind all the extra stuff is there for automation purposes, this doesn't need to be your day-to-day query. There's simpler stuff you can make it on the fly in a matter of seconds that can give you similar results. This here is for extra information in case you need a single pane of glass.</p>
 
-- [Link to the contribution](https://detections.ai/rules/019c132a-e02a-74fa-8950-304249026cac)
+- [Link to this contribution](https://detections.ai/rules/019c132a-e02a-74fa-8950-304249026cac)
