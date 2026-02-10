@@ -1,0 +1,39 @@
+//########################################################################
+//##  PLATFORM: Microsoft Exchange Online (Email Security Gateway)
+//##  AUTHOR: IGOR OLIVEIRA (#IO)
+//##  LOCATION: Microsoft Sentinel | Logs
+//##  TITLE: KQL to automate investigation of emails by full email address
+//########################################################################
+let SampleTenantId = "d1119byu-cfz5-4838-9104-4838ca14t122";
+let senderEmail = "gmail.com";
+let Full_Email_Lookup =
+    EmailEvents
+    | where TimeGenerated > ago(90d)
+    | where SenderFromAddress contains senderEmail
+    | summarize
+        emailCount = count(),
+        FirstEmailDate = min(TimeGenerated),
+        LastEmailDate = max(TimeGenerated)
+    by RecipientEmailAddress, SenderFromAddress;
+let EmailSample =
+    EmailEvents
+    | where TimeGenerated > ago(90d)
+    | where SenderFromAddress contains senderEmail
+    | summarize arg_max(TimeGenerated, NetworkMessageId) by RecipientEmailAddress, SenderFromAddress;
+Full_Email_Lookup
+| join kind=inner (EmailSample) on RecipientEmailAddress, SenderFromAddress
+| extend
+    EmailDetails = strcat(
+    "https://security.microsoft.com/emailentity?f=summary&startTime=",
+    tostring(TimeGenerated),
+    "&endTime=",
+    tostring(TimeGenerated),
+    "&id=",
+    NetworkMessageId,
+    "&recipient=",
+    RecipientEmailAddress,
+    "&tid=",
+    SampleTenantId
+)
+| project FirstEmailDate, LastEmailDate, SenderFromAddress, RecipientEmailAddress, emailCount, EmailDetails
+| order by emailCount descte 
